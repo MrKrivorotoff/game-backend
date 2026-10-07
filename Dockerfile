@@ -1,4 +1,4 @@
-FROM eclipse-temurin:26
+FROM eclipse-temurin:27
 RUN mkdir /opt/app
 ARG JAR_FILE
 COPY ${JAR_FILE} /opt/app/japp.jar
