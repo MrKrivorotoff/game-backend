@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
     <groupId>com.mrkrivorotoff</groupId>
@@ -15,7 +15,7 @@
     <name>Inventory Service</name>
     <description>Inventory Service</description>
     <properties>
-        <java.version>26</java.version>
+        <java.version>27</java.version>
         <protobuf-java.version>4.36.2</protobuf-java.version>
     </properties>
     <dependencies>
@@ -23,28 +23,24 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>4.1.1</version>
             <scope>compile</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-            <version>4.1.1</version>
             <scope>test</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-data-jdbc -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
-            <version>4.1.1</version>
             <scope>compile</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.postgresql/postgresql -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.13</version>
             <scope>runtime</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/com.google.protobuf/protobuf-java -->
@@ -62,7 +58,7 @@
             <plugin>
                 <groupId>io.github.ascopes</groupId>
                 <artifactId>protobuf-maven-plugin</artifactId>
-                <version>5.1.10</version>
+                <version>5.1.13</version>
                 <configuration>
                     <protoc>${protobuf-java.version}</protoc>
                 </configuration>
@@ -78,7 +74,7 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>4.1.1</version>
+                <version>4.2.0</version>
             </plugin>
         </plugins>
     </build>
