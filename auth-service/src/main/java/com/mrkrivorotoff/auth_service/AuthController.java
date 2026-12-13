@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 
 import static java.util.Objects.requireNonNull;
 import static org.springframework.http.MediaType.APPLICATION_PROTOBUF_VALUE;
@@ -32,7 +31,6 @@ public final class AuthController {
         this.sessionService = requireNonNull(sessionService);
     }
 
-    @ResponseBody
     @PostMapping(value = "login", produces = APPLICATION_PROTOBUF_VALUE, consumes = APPLICATION_PROTOBUF_VALUE)
     public ResponseEntity<Login.LoginResponse> login(@RequestBody Login.LoginRequest request) {
         var username = request.getUsername();
@@ -40,7 +38,6 @@ public final class AuthController {
         return loginImpl(username, request.getPassword());
     }
 
-    @ResponseBody
     @PostMapping(value = "login_basic", produces = APPLICATION_PROTOBUF_VALUE)
     public ResponseEntity<Login.LoginResponse> loginBasic(@RequestHeader(HttpHeaders.AUTHORIZATION) String authorization) {
         var credentials = (BasicCredentials) null;
