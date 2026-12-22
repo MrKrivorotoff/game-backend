@@ -4,12 +4,19 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(schema = "public", name = "user_balances")
 @IdClass(UserCurrencyId.class)
+@NamedQuery(
+        name = UserCurrency.FIND_BY_USER_ID_QUERY_NAME,
+        query = "SELECT userCurrency FROM UserCurrency userCurrency WHERE userCurrency.userId = :userId"
+)
 public class UserCurrency {
+    public static final String FIND_BY_USER_ID_QUERY_NAME = "UserCurrency.findByUserId";
+
     private Long userId;
     private String currencyId;
     private long amount;

@@ -18,12 +18,12 @@ public final class InventoryService {
         this.userCurrencyRepository = requireNonNull(userCurrencyRepository);
     }
 
+    public Map<String, Long> getUserCurrencies(Long userId) {
+        return convertUserCurrencies(userCurrencyRepository.findByUserId(userId));
+    }
+
     private static Map<String, Long> convertUserCurrencies(Collection<UserCurrency> userCurrencies) {
         return userCurrencies.stream()
                 .collect(Collectors.toMap(UserCurrency::getCurrencyId, UserCurrency::getAmount, Long::sum));
-    }
-
-    public Map<String, Long> getUserCurrencies(Long userId) {
-        return convertUserCurrencies(userCurrencyRepository.findByUserId(userId));
     }
 }

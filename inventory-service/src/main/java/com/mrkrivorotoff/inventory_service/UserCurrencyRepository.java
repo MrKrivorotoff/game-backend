@@ -9,6 +9,6 @@ import java.util.List;
 
 @Repository
 public interface UserCurrencyRepository extends JpaRepository<UserCurrency, UserCurrencyId> {
-    @Query("SELECT userCurrency FROM UserCurrency userCurrency WHERE userCurrency.userId = :userId")
+    @Query(name = UserCurrency.FIND_BY_USER_ID_QUERY_NAME)
     List<UserCurrency> findByUserId(@Param("userId") Long userId);
 }
